@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<p>Всего заявок: {{ total }}</p>
+    <h1>Все заявки</h1>
+    <form action="/applications" method="GET">
+    <label>Имя участника:</label>
+    <input type="text" name="search" value="{{ search }}">
+
+    <label>Направление:</label>
+    <select name="direction">
+        <option value="Python"
+    {% if direction == "Python" %}selected{% endif %}>
+    Python
+    </option>
+    <option value="Web-разработка"
+    {% if direction == "Web-разработка" %}selected{% endif %}>
+    Web-разработка
+    </option>
+    <option value="Тестирование"
+    {% if direction == "Тестирование" %}selected{% endif %}>
+    Тестирование
+    </option>
+
+    </select>
+
+    <button type="submit">Найти</button>
+    <a href="/applications">Сбросить фильтры</a>
+</form>
+
+<label>Сортировка:</label>
+<select name="sort">
+    <option value="new">Сначала новые</option>
+    <option value="old">Сначала старые</option>
+</select>
+
+{% if meow %}
+    {% for item in meow %}
+        <hr>
+        <h3>{{ item["name"] }}</h3>
+        <p>Возраст: {{ item["age"] }}</p>
+        <p>Направление: {{ item["direction"] }}</p>
+        <p>Цель: {{ item["goal"] }}</p>
+        <a href="/edit/{{ item['id'] }}">Редактировать</a>
+        <!-- Здесь оставьте форму удаления -->
+    {% endfor %}
+{% else %}
+    <p>По заданным параметрам заявки не найдены.</p>
+{% endif %}
+
+
+<a href="/">Вернуться к форме</a>
+
+</body>
+</html>
